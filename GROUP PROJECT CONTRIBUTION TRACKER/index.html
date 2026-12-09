@@ -4,539 +4,358 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Group Project Tracker</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    margin: 0;
-    background: #101010;
-    color: #ffffff;
-}
-
-/* HEADER */
-header {
-    background: #080808;
-    color: #a8e600;
-    padding: 25px;
-    text-align: center;
-    border-bottom: 1px solid #333333;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 28px;
-}
-
-header p {
-    color: #aaaaaa;
-}
-
-/* MAIN CONTAINER */
-.container {
-    max-width: 1100px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-/* SECTIONS */
-.section {
-    background: #202020;
-    padding: 22px;
-    margin-bottom: 20px;
-    border-radius: 12px;
-    border: 1px solid #383838;
-}
-
-h2 {
-    color: #a8e600;
-    margin-top: 0;
-}
-
-/* DASHBOARD CARDS */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.card {
-    background: #292929;
-    padding: 20px;
-    border-radius: 12px;
-    border-left: 5px solid #a8e600;
-}
-
-.card p {
-    color: #bbbbbb;
-}
-
-.card h3 {
-    color: #a8e600;
-    font-size: 28px;
-    margin: 8px 0;
-}
-
-/* INPUTS */
-input, select {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0;
-    border-radius: 7px;
-    border: 1px solid #555555;
-    background: #303030;
-    color: white;
-}
-
-input::placeholder {
-    color: #aaaaaa;
-}
-
-/* BUTTONS */
-button {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0;
-    border-radius: 7px;
-    background: #a8e600;
-    color: #111111;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #8fc400;
-}
-
-/* MEMBER LIST */
-.member {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #303030;
-    padding: 12px;
-    border-radius: 7px;
-    margin: 8px 0;
-    color: white;
-}
-
-/* TASK CARDS */
-.task {
-    background: #292929;
-    border: 1px solid #444444;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 12px;
-}
-
-.task h3 {
-    color: #ffffff;
-    margin-top: 0;
-}
-
-.task p {
-    color: #bbbbbb;
-}
-
-/* STATUS */
-.status {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.todo {
-    background: #484848;
-    color: #ffffff;
-}
-
-.progress {
-    background: #65551f;
-    color: #ffdf75;
-}
-
-.done {
-    background: #a8e600;
-    color: #111111;
-}
-
-/* PROGRESS BAR */
-.progress-bar {
-    height: 12px;
-    background: #454545;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 10px;
-}
-
-.progress-fill {
-    height: 100%;
-    background: #a8e600;
-    width: 0%;
-    transition: 0.3s;
-}
-
-/* DELETE BUTTON */
-.delete {
-    background: #555555;
-    color: white;
-    width: auto;
-    padding: 8px 12px;
-}
-
-.delete:hover {
-    background: #777777;
-}
-
-/* EMPTY MESSAGE */
-.empty {
-    color: #aaaaaa;
-    text-align: center;
-    padding: 15px;
-}
-
-/* MOBILE RESPONSIVE */
-@media(max-width: 700px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    header h1 {
-        font-size: 22px;
-    }
-}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#101010;color:#fff}
+header{background:#080808;color:#a8e600;padding:25px;text-align:center;border-bottom:1px solid #333}
+header h1{margin:0;font-size:28px}header p{color:#aaa}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.section{background:#202020;padding:22px;margin-bottom:20px;border-radius:12px;border:1px solid #383838}
+h2{color:#a8e600;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card{background:#292929;padding:20px;border-radius:12px;border-left:5px solid #a8e600}
+.card p{color:#bbb}.card h3{color:#a8e600;font-size:28px;margin:8px 0}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #555;background:#303030;color:#fff}
+input::placeholder,textarea::placeholder{color:#aaa}
+button{padding:12px;margin:7px 0;border-radius:7px;background:#a8e600;color:#111;border:none;cursor:pointer;font-weight:bold}
+button:hover{background:#8fc400}button:disabled{opacity:.55;cursor:not-allowed}
+.member,.task{background:#292929;border:1px solid #444;padding:15px;border-radius:10px;margin-top:12px}
+.member{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#303030}
+.member span{overflow-wrap:anywhere}
+.task h3{color:#fff;margin-top:0}.task p{color:#bbb}
+.status{display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.todo{background:#484848;color:#fff}.progress{background:#65551f;color:#ffdf75}.done{background:#a8e600;color:#111}
+.progress-bar{height:12px;background:#454545;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;background:#a8e600;width:0%;transition:.3s}
+.delete{background:#555;color:#fff;padding:8px 12px}.delete:hover{background:#777}
+.small-btn{width:auto}.empty{color:#aaa;text-align:center;padding:15px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row-actions select{max-width:190px;margin:0}
+.notice{padding:12px;border-radius:8px;background:#292929;border:1px solid #444;color:#ddd;margin-bottom:15px}
+.notice.error{border-color:#a94442;color:#ffb8b8}.notice.success{border-color:#557b16;color:#d8f5a6}
+.muted{color:#aaa;font-size:13px}
+#connectionStatus{font-size:13px;color:#bbb}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}header h1{font-size:22px}.member{align-items:flex-start;flex-direction:column}.row-actions select{max-width:none;width:100%}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>Group Project Tracker</h1>
-    <p>Work Together. Track Progress. Finish Strong.</p>
+  <h1>Group Project Tracker</h1>
+  <p>Work Together. Track Progress. Finish Strong.</p>
+  <div id="connectionStatus">Connecting to database...</div>
 </header>
 
 <div class="container">
+  <div id="message" class="notice" role="status">Please configure your Supabase URL and publishable key in this file.</div>
 
-    <!-- Dashboard -->
-    <div class="cards">
-        <div class="card">
-            <p>Total Members</p>
-            <h3 id="memberCount">0</h3>
-        </div>
+  <div class="cards">
+    <div class="card"><p>Total Members</p><h3 id="memberCount">0</h3></div>
+    <div class="card"><p>Total Tasks</p><h3 id="taskCount">0</h3></div>
+    <div class="card"><p>In Progress</p><h3 id="progressCount">0</h3></div>
+    <div class="card"><p>Completed</p><h3 id="doneCount">0</h3></div>
+  </div>
 
-        <div class="card">
-            <p>Total Tasks</p>
-            <h3 id="taskCount">0</h3>
-        </div>
+  <div class="section">
+    <h2>Overall Project Progress</h2>
+    <h3 id="percentage">0%</h3>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <p id="progressText">No tasks completed yet.</p>
+  </div>
 
-        <div class="card">
-            <p>In Progress</p>
-            <h3 id="progressCount">0</h3>
-        </div>
+  <div class="section">
+    <h2>Team Members</h2>
+    <input type="text" id="memberInput" maxlength="100" placeholder="Enter member name">
+    <button id="addMemberBtn" onclick="addMember()">+ Add Member</button>
+    <div id="memberList"><p class="empty">Loading members...</p></div>
+  </div>
 
-        <div class="card">
-            <p>Completed</p>
-            <h3 id="doneCount">0</h3>
-        </div>
-    </div>
+  <div class="section">
+    <h2>Add New Task</h2>
+    <input type="text" id="taskInput" maxlength="180" placeholder="Enter task name">
+    <select id="assignInput"><option value="">Choose a member</option></select>
+    <select id="statusInput">
+      <option value="To Do">To Do</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Done">Done</option>
+    </select>
+    <button id="addTaskBtn" onclick="addTask()">+ Add Task</button>
+  </div>
 
-    <!-- Overall Progress -->
-    <div class="section">
-        <h2>Overall Project Progress</h2>
-        <h3 id="percentage">0%</h3>
+  <div class="section">
+    <h2>Project Tasks</h2>
+    <select id="filterInput" onchange="showTasks()">
+      <option value="All">All Tasks</option>
+      <option value="To Do">To Do</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Done">Done</option>
+    </select>
+    <div id="taskList"><p class="empty">Loading tasks...</p></div>
+  </div>
 
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <p id="progressText">No tasks completed yet.</p>
-    </div>
-
-    <!-- Add Member -->
-    <div class="section">
-        <h2>Team Members</h2>
-
-        <input type="text" id="memberInput"
-        placeholder="Enter member name">
-
-        <button onclick="addMember()">+ Add Member</button>
-
-        <div id="memberList"></div>
-    </div>
-
-    <!-- Add Task -->
-    <div class="section">
-        <h2>Add New Task</h2>
-
-        <input type="text" id="taskInput"
-        placeholder="Enter task name">
-
-        <select id="assignInput">
-            <option value="">Choose a member</option>
-        </select>
-
-        <select id="statusInput">
-            <option value="To Do">To Do</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Done">Done</option>
-        </select>
-
-        <button onclick="addTask()">+ Add Task</button>
-    </div>
-
-    <!-- Task List -->
-    <div class="section">
-        <h2>Project Tasks</h2>
-
-        <select id="filterInput" onchange="showTasks()">
-            <option value="All">All Tasks</option>
-            <option value="To Do">To Do</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Done">Done</option>
-        </select>
-
-        <div id="taskList"></div>
-    </div>
-
+  <div class="section">
+    <h2>Record a Contribution</h2>
+    <p class="muted">Record a member's contribution or work completed.</p>
+    <select id="contributionMember"><option value="">Choose a member</option></select>
+    <textarea id="contributionInput" rows="3" maxlength="1000" placeholder="Describe the contribution"></textarea>
+    <button id="addContributionBtn" onclick="addContribution()">+ Save Contribution</button>
+    <div id="contributionList"><p class="empty">No contributions loaded.</p></div>
+  </div>
 </div>
 
 <script>
+/*
+  IMPORTANT:
+  Replace the two values below with your own Supabase Project URL
+  and Supabase Publishable key. Never put a secret/service_role key here.
+*/
+const SUPABASE_URL = "https://qexmlkgepjpuofuiigzj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JNJ9CrzsNog32PSTj8J0XA_Kp7rRamG";
 
-// Load saved data
-let members = JSON.parse(
-    localStorage.getItem("members") || "[]"
-);
+let db = null;
+let members = [];
+let tasks = [];
+let contributions = [];
 
-let tasks = JSON.parse(
-    localStorage.getItem("tasks") || "[]"
-);
-
-// Save data
-function saveData() {
-    localStorage.setItem("members", JSON.stringify(members));
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+function showMessage(text, type = "") {
+  const el = document.getElementById("message");
+  el.textContent = text;
+  el.className = "notice" + (type ? " " + type : "");
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+function setConnected(connected, text) {
+  const el = document.getElementById("connectionStatus");
+  el.textContent = text;
+  el.style.color = connected ? "#a8e600" : "#ffb8b8";
+}
+function ensureConfigured() {
+  return SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("PASTE_") &&
+    SUPABASE_PUBLISHABLE_KEY &&
+    !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 }
 
-// Add member
-function addMember() {
-
-    let name = document.getElementById("memberInput").value.trim();
-
-    if (name === "") {
-        alert("Please enter a member name!");
-        return;
-    }
-
-    if (members.some(m => m.toLowerCase() === name.toLowerCase())) {
-        alert("This member already exists!");
-        return;
-    }
-
-    members.push(name);
-
-    document.getElementById("memberInput").value = "";
-
-    saveData();
-    showMembers();
-    updateDashboard();
+async function loadAll() {
+  if (!db) return;
+  setConnected(false, "Loading database...");
+  const [memberResult, taskResult, contributionResult] = await Promise.all([
+    db.from("members").select("id,name,role,created_at").order("id"),
+    db.from("tasks").select("id,title,description,assigned_to,status,created_at").order("id", {ascending:false}),
+    db.from("contributions").select("id,member_id,description,created_at").order("id", {ascending:false})
+  ]);
+  const error = memberResult.error || taskResult.error || contributionResult.error;
+  if (error) {
+    setConnected(false, "Database error — check Supabase policies and table setup.");
+    showMessage("Could not load data: " + error.message, "error");
+    return;
+  }
+  members = memberResult.data || [];
+  tasks = taskResult.data || [];
+  contributions = contributionResult.data || [];
+  showMembers();
+  showTasks();
+  showContributions();
+  updateDashboard();
+  setConnected(true, "● Connected to Supabase");
+  showMessage("Database connected. Changes you make here are saved online.", "success");
 }
 
-// Show members
+async function addMember() {
+  const input = document.getElementById("memberInput");
+  const name = input.value.trim();
+  if (!name) return showMessage("Please enter a member name.", "error");
+  if (members.some(m => m.name.toLowerCase() === name.toLowerCase())) {
+    return showMessage("This member already exists.", "error");
+  }
+  const { error } = await db.from("members").insert({name, role:"Member"});
+  if (error) return showMessage("Could not add member: " + error.message, "error");
+  input.value = "";
+  await loadAll();
+}
 function showMembers() {
+  const list = document.getElementById("memberList");
+  const assign = document.getElementById("assignInput");
+  const contributionMember = document.getElementById("contributionMember");
+  list.innerHTML = "";
+  assign.innerHTML = '<option value="">Choose a member</option>';
+  contributionMember.innerHTML = '<option value="">Choose a member</option>';
 
-    let list = document.getElementById("memberList");
-    let select = document.getElementById("assignInput");
+  members.forEach(member => {
+    const item = document.createElement("div");
+    item.className = "member";
+    const name = document.createElement("span");
+    name.textContent = member.name;
+    const remove = document.createElement("button");
+    remove.className = "delete small-btn";
+    remove.textContent = "Remove";
+    remove.onclick = () => deleteMember(member.id, member.name);
+    item.append(name, remove);
+    list.appendChild(item);
 
-    list.innerHTML = "";
-    select.innerHTML = '<option value="">Choose a member</option>';
-
-    members.forEach((member, index) => {
-
-        let item = document.createElement("div");
-        item.className = "member";
-
-        let name = document.createElement("span");
-        name.textContent = member;
-
-        let remove = document.createElement("button");
-        remove.className = "delete";
-        remove.textContent = "Remove";
-        remove.onclick = () => deleteMember(index);
-
-        item.append(name, remove);
-        list.appendChild(item);
-
-        let option = document.createElement("option");
-        option.value = member;
-        option.textContent = member;
-        select.appendChild(option);
+    [assign, contributionMember].forEach(select => {
+      const option = document.createElement("option");
+      option.value = member.id;
+      option.textContent = member.name;
+      select.appendChild(option);
     });
-
-    if (members.length === 0) {
-        list.innerHTML = '<p class="empty">No members yet.</p>';
-    }
+  });
+  if (!members.length) list.innerHTML = '<p class="empty">No members yet.</p>';
 }
-
-// Delete member
-function deleteMember(index) {
-
-    let name = members[index];
-
-    if (tasks.some(task => task.member === name)) {
-        alert("This member has assigned tasks. Delete or reassign those tasks first.");
-        return;
-    }
-
-    if (confirm("Remove this member?")) {
-        members.splice(index, 1);
-        saveData();
-        showMembers();
-        updateDashboard();
-    }
+async function deleteMember(id, name) {
+  const hasTasks = tasks.some(task => task.assigned_to === id);
+  const hasContributions = contributions.some(item => item.member_id === id);
+  if (hasTasks || hasContributions) {
+    return showMessage("This member has linked tasks or contributions. Reassign/delete those records first.", "error");
+  }
+  if (!confirm("Remove " + name + "?")) return;
+  const { error } = await db.from("members").delete().eq("id", id);
+  if (error) return showMessage("Could not remove member: " + error.message, "error");
+  await loadAll();
 }
-
-// Add task
-function addTask() {
-
-    let name = document.getElementById("taskInput").value.trim();
-    let member = document.getElementById("assignInput").value;
-    let status = document.getElementById("statusInput").value;
-
-    if (name === "" || member === "") {
-        alert("Please enter a task and choose a member!");
-        return;
-    }
-
-    tasks.push({
-        name: name,
-        member: member,
-        status: status
-    });
-
-    document.getElementById("taskInput").value = "";
-
-    saveData();
-    showTasks();
-    updateDashboard();
+async function addTask() {
+  const title = document.getElementById("taskInput").value.trim();
+  const assignedTo = document.getElementById("assignInput").value;
+  const status = document.getElementById("statusInput").value;
+  if (!title || !assignedTo) return showMessage("Enter a task name and choose a member.", "error");
+  const { error } = await db.from("tasks").insert({
+    title,
+    assigned_to: Number(assignedTo),
+    status
+  });
+  if (error) return showMessage("Could not add task: " + error.message, "error");
+  document.getElementById("taskInput").value = "";
+  document.getElementById("statusInput").value = "To Do";
+  await loadAll();
 }
-
-// Show tasks
 function showTasks() {
+  const list = document.getElementById("taskList");
+  const filter = document.getElementById("filterInput").value;
+  list.innerHTML = "";
+  const filtered = tasks.filter(task => filter === "All" || task.status === filter);
+  if (!filtered.length) {
+    list.innerHTML = '<p class="empty">No tasks found.</p>';
+    return;
+  }
+  filtered.forEach(task => {
+    const assignedMember = members.find(m => m.id === task.assigned_to);
+    const card = document.createElement("div");
+    card.className = "task";
+    const heading = document.createElement("h3");
+    heading.textContent = task.title;
+    const assigned = document.createElement("p");
+    assigned.textContent = "Assigned to: " + (assignedMember ? assignedMember.name : "Unassigned");
+    const status = document.createElement("span");
+    status.className = "status " + (task.status === "Done" ? "done" : task.status === "In Progress" ? "progress" : "todo");
+    status.textContent = task.status;
 
-    let list = document.getElementById("taskList");
-    let filter = document.getElementById("filterInput").value;
-
-    list.innerHTML = "";
-
-    let filtered = tasks
-        .map((task, index) => ({...task, index}))
-        .filter(task => filter === "All" || task.status === filter);
-
-    if (filtered.length === 0) {
-        list.innerHTML = '<p class="empty">No tasks found.</p>';
-    }
-
-    filtered.forEach(task => {
-
-        let color = "todo";
-
-        if (task.status === "In Progress") color = "progress";
-        if (task.status === "Done") color = "done";
-
-        let card = document.createElement("div");
-        card.className = "task";
-
-        let title = document.createElement("h3");
-        title.textContent = task.name;
-
-        let assigned = document.createElement("p");
-        assigned.textContent = "Assigned to: " + task.member;
-
-        let badge = document.createElement("span");
-        badge.className = "status " + color;
-        badge.textContent = task.status;
-
-        let select = document.createElement("select");
-
-        ["To Do", "In Progress", "Done"].forEach(status => {
-            let option = document.createElement("option");
-            option.value = status;
-            option.textContent = status;
-            option.selected = task.status === status;
-            select.appendChild(option);
-        });
-
-        select.onchange = () => {
-            tasks[task.index].status = select.value;
-            saveData();
-            showTasks();
-            updateDashboard();
-        };
-
-        let remove = document.createElement("button");
-        remove.className = "delete";
-        remove.textContent = "Delete Task";
-
-        remove.onclick = () => deleteTask(task.index);
-
-        card.append(title, assigned, badge, select, remove);
-        list.appendChild(card);
+    const actions = document.createElement("div");
+    actions.className = "row-actions";
+    const statusSelect = document.createElement("select");
+    ["To Do","In Progress","Done"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      option.selected = task.status === value;
+      statusSelect.appendChild(option);
     });
+    statusSelect.setAttribute("aria-label", "Update status for " + task.title);
+    statusSelect.onchange = () => updateTaskStatus(task.id, statusSelect.value);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete small-btn";
+    deleteButton.textContent = "Delete";
+    deleteButton.onclick = () => deleteTask(task.id, task.title);
+
+    actions.append(statusSelect, deleteButton);
+    card.append(heading, assigned, status, actions);
+    list.appendChild(card);
+  });
 }
-
-// Delete task
-function deleteTask(index) {
-
-    if (confirm("Are you sure you want to delete this task?")) {
-        tasks.splice(index, 1);
-        saveData();
-        showTasks();
-        updateDashboard();
-    }
+async function updateTaskStatus(id, status) {
+  const { error } = await db.from("tasks").update({status}).eq("id", id);
+  if (error) return showMessage("Could not update task: " + error.message, "error");
+  await loadAll();
 }
-
-// Update dashboard
+async function deleteTask(id, title) {
+  if (!confirm('Delete task "' + title + '"?')) return;
+  const { error } = await db.from("tasks").delete().eq("id", id);
+  if (error) return showMessage("Could not delete task: " + error.message, "error");
+  await loadAll();
+}
+async function addContribution() {
+  const memberId = document.getElementById("contributionMember").value;
+  const description = document.getElementById("contributionInput").value.trim();
+  if (!memberId || !description) return showMessage("Choose a member and describe the contribution.", "error");
+  const { error } = await db.from("contributions").insert({
+    member_id: Number(memberId),
+    description
+  });
+  if (error) return showMessage("Could not save contribution: " + error.message, "error");
+  document.getElementById("contributionInput").value = "";
+  await loadAll();
+}
+function showContributions() {
+  const list = document.getElementById("contributionList");
+  list.innerHTML = "";
+  if (!contributions.length) {
+    list.innerHTML = '<p class="empty">No contributions yet.</p>';
+    return;
+  }
+  contributions.forEach(item => {
+    const member = members.find(m => m.id === item.member_id);
+    const card = document.createElement("div");
+    card.className = "task";
+    const title = document.createElement("strong");
+    title.textContent = member ? member.name : "Unknown member";
+    const desc = document.createElement("p");
+    desc.textContent = item.description;
+    const remove = document.createElement("button");
+    remove.className = "delete small-btn";
+    remove.textContent = "Delete";
+    remove.onclick = () => deleteContribution(item.id);
+    card.append(title, desc, remove);
+    list.appendChild(card);
+  });
+}
+async function deleteContribution(id) {
+  if (!confirm("Delete this contribution record?")) return;
+  const { error } = await db.from("contributions").delete().eq("id", id);
+  if (error) return showMessage("Could not delete contribution: " + error.message, "error");
+  await loadAll();
+}
 function updateDashboard() {
-
-    let total = tasks.length;
-
-    let completed = tasks.filter(
-        task => task.status === "Done"
-    ).length;
-
-    let inProgress = tasks.filter(
-        task => task.status === "In Progress"
-    ).length;
-
-    let percent = total === 0 ? 0 :
-        Math.round((completed / total) * 100);
-
-    document.getElementById("memberCount").textContent = members.length;
-    document.getElementById("taskCount").textContent = total;
-    document.getElementById("progressCount").textContent = inProgress;
-    document.getElementById("doneCount").textContent = completed;
-
-    document.getElementById("percentage").textContent = percent + "%";
-
-    document.getElementById("progressFill").style.width = percent + "%";
-
-    document.getElementById("progressText").textContent =
-        completed + " out of " + total + " tasks completed.";
+  const total = tasks.length;
+  const completed = tasks.filter(task => task.status === "Done").length;
+  const inProgress = tasks.filter(task => task.status === "In Progress").length;
+  const percent = total === 0 ? 0 : Math.round(completed / total * 100);
+  document.getElementById("memberCount").textContent = members.length;
+  document.getElementById("taskCount").textContent = total;
+  document.getElementById("progressCount").textContent = inProgress;
+  document.getElementById("doneCount").textContent = completed;
+  document.getElementById("percentage").textContent = percent + "%";
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    total === 0 ? "No tasks completed yet." : completed + " out of " + total + " tasks completed.";
 }
 
-// Display saved information
-showMembers();
-showTasks();
-updateDashboard();
-
+(async function init() {
+  if (!window.supabase) {
+    setConnected(false, "Supabase library failed to load.");
+    showMessage("Could not load the Supabase library. Check your internet connection.", "error");
+    return;
+  }
+  if (!ensureConfigured()) {
+    setConnected(false, "Supabase setup required");
+    showMessage("Open index.html and replace SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY with your own Supabase values.", "error");
+    return;
+  }
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  await loadAll();
+})();
 </script>
-
 </body>
-</html
+</html>
